@@ -1,0 +1,14 @@
+{
+  "papers": [
+    {
+      "title": "Learning structure from image patches",
+      "description": "An example paper entry. A real entry will link to the publication and its code."
+    }
+  ],
+  "posts": [
+    {
+      "title": "What changes when you shuffle the patches?",
+      "description": "An example research note. Future posts can pair a question with a short experiment."
+    }
+  ]
+}
