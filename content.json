@@ -1,14 +1,88 @@
 {
   "papers": [
     {
-      "title": "Learning structure from image patches",
-      "description": "An example paper entry. A real entry will link to the publication and its code."
+      "title": "Neural Cellular Automata Manifold",
+      "authors": [
+        "Alejandro Hernández",
+        "Armand Vilalta",
+        "Francesc Moreno-Noguer"
+      ],
+      "venue": "CVPR 2021 · Oral presentation",
+      "description": "An encoder maps each image to the update rule of a neural cellular automaton. Repeated local updates grow the target image from a single seed.",
+      "url": "https://openaccess.thecvf.com/content/CVPR2021/html/Hernandez_Neural_Cellular_Automata_Manifold_CVPR_2021_paper.html",
+      "code": "https://github.com/magnux/CA-manifold",
+      "pdf": "https://openaccess.thecvf.com/content/CVPR2021/papers/Hernandez_Neural_Cellular_Automata_Manifold_CVPR_2021_paper.pdf"
+    },
+    {
+      "title": "Human Motion Prediction via Spatio-Temporal Inpainting",
+      "authors": [
+        "Alejandro Hernández",
+        "Jürgen Gall",
+        "Francesc Moreno-Noguer"
+      ],
+      "venue": "ICCV 2019",
+      "description": "A generative model fills gaps in sequences of 3D human poses. The paper also tests how closely frequency-based measures of motion quality agree with human judgments.",
+      "url": "https://openaccess.thecvf.com/content_ICCV_2019/html/Hernandez_Human_Motion_Prediction_via_Spatio-Temporal_Inpainting_ICCV_2019_paper.html",
+      "code": "https://github.com/magnux/MotionGAN",
+      "pdf": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Hernandez_Human_Motion_Prediction_via_Spatio-Temporal_Inpainting_ICCV_2019_paper.pdf"
+    },
+    {
+      "title": "3D CNNs on Distance Matrices for Human Action Recognition",
+      "authors": [
+        "Alejandro Hernández Ruiz",
+        "Lorenzo Porzi",
+        "Samuel Rota Bulò",
+        "Francesc Moreno-Noguer"
+      ],
+      "venue": "ACM Multimedia 2017 · Oral presentation",
+      "description": "A 3D convolutional network recognizes actions from changes in the distances between body joints over time.",
+      "url": "https://doi.org/10.1145/3123266.3123299",
+      "code": "https://github.com/magnux/DMNN",
+      "pdf": "https://upcommons.upc.edu/server/api/core/bitstreams/4d91dcd1-6927-4871-bc29-216c7cb391f2/content"
     }
   ],
   "posts": [
     {
-      "title": "What changes when you shuffle the patches?",
-      "description": "An example research note. Future posts can pair a question with a short experiment."
+      "title": "OpenJev: from evidence to decisions",
+      "date": "2026-11-20T14:12:59.948Z",
+      "url": "/posts/openjev/",
+      "image": "/posts/openjev/thumbnail.webp",
+      "alt": "News headlines, satellite images, and Doom gameplay feed into OpenJev, which scores natural-language hypotheses and returns probabilities for each decision."
+    },
+    {
+      "title": "Neural Waves",
+      "date": "2026-10-02T15:29:54.711Z",
+      "url": "/posts/neural-waves/",
+      "image": "/posts/neural-waves/thumbnail.webp",
+      "alt": "Side-by-side colored fields show how patterns evolve with content-based attention on the left and position alone on the right."
+    },
+    {
+      "title": "A pressure chamber for GAN training",
+      "date": "2026-09-30T11:31:22.695Z",
+      "url": "/posts/gan-training-pressure-chamber/",
+      "image": "/posts/gan-training-pressure-chamber/thumbnail.webp",
+      "alt": "Diagram comparing classical neural training to annealing and GAN training to growing a shared crystal in a pressure chamber."
+    },
+    {
+      "title": "Neural networks as structured mappings",
+      "date": "2026-09-29T10:31:45.044Z",
+      "url": "/posts/neural-networks-as-structured-mappings/",
+      "image": "/posts/neural-networks-as-structured-mappings/thumbnail.webp",
+      "alt": "A neural network connects inputs such as images, graphs, and trajectories to outputs such as class labels, keypoints, meshes, and action sequences."
+    },
+    {
+      "title": "JEV as a vision-language action model",
+      "date": "2026-09-25T15:16:22.142Z",
+      "url": "/posts/jev-vision-language-action-model/",
+      "image": "/posts/jev-vision-language-action-model/thumbnail.webp",
+      "alt": "Architecture diagram connecting a compact vision encoder to a Jev decision module, with examples of visual memory, observation, attention, and change detection."
+    },
+    {
+      "title": "A Jev-like decision model from first principles",
+      "date": "2026-09-25T13:46:18.250Z",
+      "url": "/posts/jev-from-first-principles/",
+      "image": "/posts/jev-from-first-principles/thumbnail.webp",
+      "alt": "Architecture diagram showing candidate questions cross-attending to a shared state, then producing scores for multiple-choice, binary, and ordinal decisions."
     }
   ]
 }

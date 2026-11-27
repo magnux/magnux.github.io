@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenJev: from evidence to decisions · Alejandro Hernández Ruiz</title>
+  <link rel="stylesheet" href="/posts/article.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="mark" href="/" aria-label="Alejandro Hernández Ruiz, home">ahr.</a>
+      <nav aria-label="Sections"><a href="/#papers">Papers</a><a href="/#posts">Research posts</a><a href="/#cv">CV</a></nav>
+    </header>
+    <main>
+      <article>
+        <h1>OpenJev: from evidence to decisions</h1>
+        <p class="byline"><time datetime="2026-11-20T14:12:59.948Z">20 November 2026</time><a href="https://www.linkedin.com/posts/alejandroajhr_your-next-language-model-feature-might-not-activity-7529547347840622592-Zw3h">Original LinkedIn post</a></p>
+        <figure><a href="diagram.jpg"><img src="diagram.jpg" width="800" height="533" alt="News headlines, satellite images, and Doom gameplay feed into OpenJev, which scores natural-language hypotheses and returns probabilities for each decision."></a></figure>
+        <div class="post-body"><p>Your next language-model feature might not need to generate a single word.</p>
+
+<p>I've been trying OpenJev for sentiment analysis, and it has been working well in my tests.</p>
+
+<p>The idea is straightforward: take Qwen3.5, adapt it to evaluate natural-language hypotheses, and return scores directly.</p>
+
+<p>Give it a premise and a hypothesis:
+“This article reports improving business conditions.”
+“The tone of this article is positive.”</p>
+
+<p>The model processes the pair and produces three probabilities:
+• Contradiction
+• Entailment
+• Neutral</p>
+
+<p>Underneath: a pretrained backbone, the final token's hidden state, and a shared three-class NLI head.</p>
+
+<p>The output labels stay fixed. The hypotheses can change with the task.</p>
+
+<p>That makes the same primitive useful for sentiment analysis, reranking, checking claims against documents, and evaluating candidate actions.</p>
+
+<p>For a closed set of options, OpenJev normalizes their entailment scores into an option distribution. A downstream policy can then select a decision.</p>
+
+<p>Text and images can both provide the evidence.
+A news article → score sentiment hypotheses.
+An image → evaluate claims about the scene.
+A game state → score propositions that guide an action.</p>
+
+<p>The project even includes a Doom demo driven directly from pixels, published with v2. </p>
+
+<p>Satellite inspection is another application worth exploring: supply the image and candidate claims such as “this area is flooded.”</p>
+
+<p>Different tasks, expressed through the same interface:
+Evidence + candidate hypotheses → scores → decisions.</p>
+
+<p>For those following my earlier Jev-like architecture proposal: we imagined separate cross-attention query layers feeding a shared scalar scorer. OpenJev instead retains Qwen3.5's backbone and uses a shared NLI classification head. A simpler route to the same broad goal.</p>
+
+<p>What I appreciate is that the project publishes weights, code, experiments, and limitations. You can inspect the mechanism and test it on your own workload.</p>
+
+<p>Credit to AlexWortega and the contributors for making that possible. This is the value of open-source research: an idea becomes something others can run, question, and build on.</p>
+
+<p>A useful reminder that pretrained language understanding can power much more than text generation.</p>
+
+<p>Project:
+<a href="https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Flnkd%2Ein%2FdH8RYN3d&amp;urlhash=SSUc">https://lnkd.in/dH8RYN3d</a></p></div>
+      </article>
+    </main>
+    <footer><span>Alejandro Hernández Ruiz</span><a href="/#posts">All research posts</a></footer>
+  </div>
+</body>
+</html>

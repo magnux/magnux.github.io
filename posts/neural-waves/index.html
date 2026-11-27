@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural Waves · Alejandro Hernández Ruiz</title>
+  <link rel="stylesheet" href="/posts/article.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="mark" href="/" aria-label="Alejandro Hernández Ruiz, home">ahr.</a>
+      <nav aria-label="Sections"><a href="/#papers">Papers</a><a href="/#posts">Research posts</a><a href="/#cv">CV</a></nav>
+    </header>
+    <main>
+      <article>
+        <h1>Neural Waves</h1>
+        <p class="byline"><time datetime="2026-10-02T15:29:54.711Z">2 October 2026</time><a href="https://www.linkedin.com/posts/alejandroajhr_what-if-you-could-watch-information-move-activity-7511809698141032449-Qw2q">Original LinkedIn post</a></p>
+        <figure><video controls loop playsinline preload="none" poster="poster.webp" width="800" height="336" aria-label="Side-by-side colored fields show how patterns evolve with content-based attention on the left and position alone on the right.">
+          <source src="animation.mp4" type="video/mp4">
+          <a href="animation.mp4">View the Neural Waves animation</a>
+        </video>
+        <figcaption><small><a href="animation.webp" download="neural-waves.webp">Download the lossless animation (WebP, 10.4 MB)</a></small></figcaption></figure>
+        <div class="post-body"><p><strong>What if you could watch information move inside a neural network?</strong></p>
+
+<p>We usually look at the input, the output, and maybe the loss.
+But in between, information is constantly moving.</p>
+
+<p>Activations propagate, interfere, amplify, attenuate, mix across channels, and reorganize into structure.
+And surprisingly, you can see a lot of that <strong>before the network learns anything at all</strong>.</p>
+
+<p>I built a small Colab playground to make those dynamics visible:
+<strong>Neural Waves — information propagation, interference, and gain control inside neural networks.</strong></p>
+
+<p>The idea is simple:
+An activation tensor is not just “some hidden features.”
+It is an <strong>information-bearing field</strong>.</p>
+
+<p>There is no optimizer in the notebook.
+No gradient descent.
+No parameter updates.</p>
+
+<p>The patterns emerge purely from repeated neural computation.
+A recurrent convolutional update can be viewed as:
+state → filtering → normalization → interference → new state</p>
+
+<p>In Fourier space, each spatial mode acquires an amplitude and phase response.
+Amplitude determines whether a pattern grows or fades.
+Phase determines how it moves.
+Normalization acts as a state-dependent gain controller.
+The result looks remarkably like <strong>waves of information moving through a computational medium</strong>.</p>
+
+<p>Then things get even more interesting with attention.
+Instead of using a fixed neighborhood like convolution, attention builds the neighborhood dynamically from the current field:
+content + position → attention graph → information transport</p>
+
+<p>With positional structure only, the system behaves like transport over a fixed geometry.
+Add content, and the geometry itself becomes state-dependent.
+The network is effectively rebuilding its own communication graph at every step.</p>
+
+<p>The notebook includes experiments with:
+• recurrent Sobel operators
+• multiple spatial scales
+• rotating RGB filters
+• normalization and gain control
+• content-based attention
+• positional attention
+• fixed Q/K/V projections
+• structured initial conditions
+• wave propagation, interference, transport, and chaotic regimes</p>
+
+<p>The goal is not to propose a new model.
+It is to make <strong>neural computation itself visible</strong>.</p>
+
+<p>For students, it is a playground for building intuition.
+For researchers, it is a stripped-down environment for thinking about propagation, Jacobians, normalization, attention, and dynamical systems.
+And for everyone else, it is simply a fun peek inside the machinery.</p>
+
+<p><strong>Learning chooses the operators.</strong>
+<strong>Forward computation is what makes information move through them.</strong></p>
+
+<p>Colab:
+<a href="https://lnkd.in/eHnPrrFj">https://lnkd.in/eHnPrrFj</a></p></div>
+      </article>
+    </main>
+    <footer><span>Alejandro Hernández Ruiz</span><a href="/#posts">All research posts</a></footer>
+  </div>
+</body>
+</html>

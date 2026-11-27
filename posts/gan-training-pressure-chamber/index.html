@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A pressure chamber for GAN training · Alejandro Hernández Ruiz</title>
+  <link rel="stylesheet" href="/posts/article.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="mark" href="/" aria-label="Alejandro Hernández Ruiz, home">ahr.</a>
+      <nav aria-label="Sections"><a href="/#papers">Papers</a><a href="/#posts">Research posts</a><a href="/#cv">CV</a></nav>
+    </header>
+    <main>
+      <article>
+        <h1>A pressure chamber for GAN training</h1>
+        <p class="byline"><time datetime="2026-09-30T11:31:22.695Z">30 September 2026</time><a href="https://www.linkedin.com/posts/alejandroajhr_classical-neural-networks-are-annealed-gans-activity-7511024893464031232-CUFI">Original LinkedIn post</a></p>
+        <figure><a href="diagram.jpg"><img src="diagram.jpg" width="800" height="450" alt="Diagram comparing classical neural training to annealing and GAN training to growing a shared crystal in a pressure chamber."></a></figure>
+        <div class="post-body"><p><strong>Classical neural networks are annealed. GANs need a pressure chamber.</strong></p>
+
+<p>Think of the parameters of a neural network as loose atoms of computational material.
+Training is the process of arranging those atoms into structure.
+A structure that conforms to the data.
+A <strong>knowledge crystal</strong>.</p>
+
+<p>In conventional neural-network training, this is called simulated annealing.
+You start with a high-energy, disordered configuration.
+Then optimization gradually reduces the loss, gradients tend to shrink, parameter motion slows down, and structure emerges as the system settles.
+The crystal forms.</p>
+
+<p><strong>GANs break this picture.</strong></p>
+
+<p>A GAN is not one network relaxing toward a minimum.
+It is a coupled system where the generator continuously changes the world seen by the discriminator, and the discriminator continuously reshapes the landscape experienced by the generator.
+The two networks push against each other.
+That creates oscillation, rotation, instability — metaphorically, <strong>friction and heat</strong>.</p>
+
+<p>And here is the important part:
+The generator and discriminator are not two separate crystals.
+They are atoms in the <strong>same alloy</strong>.</p>
+
+<p>The useful object is the equilibrium of the whole coupled system.
+Under ordinary conditions, that alloy may never settle.
+So instead of simulated annealing, I find it more useful to think of GAN training as a <strong>simulated pressure chamber</strong>.</p>
+
+<p>You keep the system energetic.
+You keep both networks moving.
+But you control the environment tightly enough that structure can still emerge.</p>
+
+<p>This is where <strong>R1 regularization</strong> becomes intuitive.
+R1 penalizes the discriminator’s input gradient:
+                            R1 ~ ||∇x D(x)||²</p>
+
+<p>Increase R1 → gradients shrink → model motion slows.
+Decrease R1 → gradients grow → the system becomes more energetic.</p>
+
+<p>That makes the regularization coefficient look surprisingly like a <strong>pressure control knob</strong>.
+And once you see it that way, there is no reason for that knob to remain fixed.
+Measure the gradient magnitude.
+If the system gets too violent → increase R1.
+If it becomes too quiet → release it.</p>
+
+<p>Now regularization is not just a penalty.
+It becomes a <strong>feedback controller for the training dynamics</strong>:
+target gradient level→ measure → adjust R1→ repeat</p>
+
+<p>Data augmentation plays a complementary role: it expands and smooths the effective data distribution, giving the system more room to organize without collapsing into brittle local structure.</p>
+
+<p>This is not meant as literal thermodynamics.
+It is an intuition for thinking about the optimization regime.</p>
+
+<p><strong>Classical training anneals.</strong>
+<strong>GAN training needs a pressure vessel.</strong>
+And under the right conditions, a very unusual kind of knowledge crystal can grow.</p></div>
+      </article>
+    </main>
+    <footer><span>Alejandro Hernández Ruiz</span><a href="/#posts">All research posts</a></footer>
+  </div>
+</body>
+</html>

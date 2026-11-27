@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Jev-like decision model from first principles · Alejandro Hernández Ruiz</title>
+  <link rel="stylesheet" href="/posts/article.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="mark" href="/" aria-label="Alejandro Hernández Ruiz, home">ahr.</a>
+      <nav aria-label="Sections"><a href="/#papers">Papers</a><a href="/#posts">Research posts</a><a href="/#cv">CV</a></nav>
+    </header>
+    <main>
+      <article>
+        <h1>A Jev-like decision model from first principles</h1>
+        <p class="byline"><time datetime="2026-09-25T13:46:18.250Z">25 September 2026</time><a href="https://www.linkedin.com/posts/alejandroajhr_if-i-had-to-reproduce-jev-from-first-principles-activity-7509246909354569729-viZ_">Original LinkedIn post</a></p>
+        <figure><a href="diagram.jpg"><img src="diagram.jpg" width="800" height="600" alt="Architecture diagram showing candidate questions cross-attending to a shared state, then producing scores for multiple-choice, binary, and ordinal decisions."></a></figure>
+        <div class="post-body"><p><strong>If I had to reproduce Jev from first principles, I would not build another generative LLM.</strong>
+I’d start from a pretrained language model — and remove the part that makes it generative.
+The interesting idea is not structured output. We already know how to force LLMs into JSON.
+The interesting idea is replacing <strong>autoregressive generation with direct inference over arbitrary natural-language decisions.</strong>
+<strong>ARCHITECTURE</strong>
+My bet: use a relatively small pretrained language Transformer as a <strong>donor backbone</strong> — ideally adapted into a bidirectional state encoder — preserving its embeddings, semantic representations, and learned world knowledge.
+Encode the shared state once:
+H_s = E(S)
+Then turn every question + candidate pair into a semantic query and evaluate those queries through a lightweight stack of <strong>cross-attention layers</strong>:
+R_j = CrossAttention(Q_j, K(H_s), V(H_s))
+The important part: hundreds of candidate queries can be evaluated <strong>in parallel</strong> against the same state.
+If one state serves many questions → cache K(H_s) and V(H_s).
+If the same decision schema is reused across many states → cache reusable query-side representations.
+A shared scoring head then maps every candidate representation to a scalar:
+e_j = g(R_j)
+That scalar becomes the model’s core primitive:
+<strong>“How compatible is this candidate with the current state and question?”</strong>
+From there, the outputs are simple transforms:
+P(c_j) = softmax(e_1, ..., e_K) → mutually exclusive choices
+P(true) = sigmoid(e_j) → independent propositions
+This makes the architecture much closer to a <strong>dynamic natural-language classifier</strong> than to an LLM.
+A conventional classifier learns fixed classes.
+An LLM predicts over a fixed vocabulary.
+A Jev-like model could define its output space <strong>at inference time, in natural language.</strong>
+<strong>TRAINING</strong>
+I’d inherit as much as possible from the donor model, then train heavily on <strong>synthetic decision tasks</strong>: classification, ranking, entailment, ambiguity, long-context retrieval, hard negatives, and variable candidate sets.
+Then add something like <strong>RLCD — Reinforcement Learning for Calibrated Decisions.</strong>
+The goal is not only to choose correctly, but to make the reported probabilities meaningful.
+A natural objective would include a proper scoring rule such as <strong>Brier loss</strong>:
+Brier loss = sum over j of (p_j - y_j)^2
+So when the model says <strong>80%</strong>, those predictions should actually be correct about <strong>80% of the time</strong>.
+That is the architectural shift I find most interesting:
+<strong>LLMs model the next token.</strong>
+<strong>Classifiers choose among fixed labels.</strong>
+<strong>A Jev-like model scores arbitrary decisions directly.</strong>
+The fundamental unit of inference moves from the <strong>token</strong> to the <strong>decision</strong>.
+And for many production AI systems, that may be the more useful abstraction.</p></div>
+      </article>
+    </main>
+    <footer><span>Alejandro Hernández Ruiz</span><a href="/#posts">All research posts</a></footer>
+  </div>
+</body>
+</html>

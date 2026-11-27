@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural networks as structured mappings · Alejandro Hernández Ruiz</title>
+  <link rel="stylesheet" href="/posts/article.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="mark" href="/" aria-label="Alejandro Hernández Ruiz, home">ahr.</a>
+      <nav aria-label="Sections"><a href="/#papers">Papers</a><a href="/#posts">Research posts</a><a href="/#cv">CV</a></nav>
+    </header>
+    <main>
+      <article>
+        <h1>Neural networks as structured mappings</h1>
+        <p class="byline"><time datetime="2026-09-29T10:31:45.044Z">29 September 2026</time><a href="https://www.linkedin.com/posts/alejandroajhr_generative-vs-discriminative-is-one-of-activity-7510647499842465793-yM7b">Original LinkedIn post</a></p>
+        <figure><a href="diagram.jpg"><img src="diagram.jpg" width="800" height="450" alt="A neural network connects inputs such as images, graphs, and trajectories to outputs such as class labels, keypoints, meshes, and action sequences."></a></figure>
+        <div class="post-body"><p><strong>“Generative” vs “discriminative” is one of the most limiting ways to think about neural networks.</strong></p>
+
+<p>A neural network is not fundamentally a classifier or a generator.
+It is a learned function that maps one structured space into another.</p>
+
+<p>That sounds obvious, but it changes how you design systems.</p>
+
+<p>Take an image as input. The output could be:</p>
+
+<p>another image
+a class label
+a probability distribution
+a segmentation mask
+a set of bounding boxes
+human joints
+object keypoints
+2D or 3D coordinates
+a depth map
+surface normals
+optical flow
+a pose
+a mesh
+a scene graph
+a sequence of actions
+or another latent representation entirely</p>
+
+<p>Same input modality. Completely different output spaces.
+And the same is true in reverse.
+A model can consume text, images, audio, point clouds, sensor streams, graphs, trajectories, latent vectors, or combinations of all of them.</p>
+
+<p>The important design question is not:
+<strong>“Is this model generative or discriminative?”</strong>
+It is:
+<strong>“What representation do I want to map from, and what representation do I want to map into?”</strong></p>
+
+<p>That perspective makes a lot of modern architectures easier to understand.
+Object detectors are not “image classifiers with extra steps.”
+They learn:
+image → set of objects + coordinates
+Pose models learn:
+image → articulated geometry
+Depth models learn:
+image → dense 3D structure
+Segmentation models learn:
+image → per-pixel semantic field
+Diffusion models learn:
+noise + condition → image distribution
+Decision models can learn:
+state + hypothesis → probability</p>
+
+<p>Once you think this way, architecture becomes much less about labels like generative or discriminative, and much more about the geometry and structure of the input and output spaces.</p>
+
+<p>That is where I think deep learning gets really interesting.</p>
+
+<p><strong>Neural networks are not defined by what category we put them in.</strong>
+<strong>They are defined by the transformations we ask them to learn.</strong></p></div>
+      </article>
+    </main>
+    <footer><span>Alejandro Hernández Ruiz</span><a href="/#posts">All research posts</a></footer>
+  </div>
+</body>
+</html>

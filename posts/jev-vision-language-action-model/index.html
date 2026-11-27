@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JEV as a vision-language action model · Alejandro Hernández Ruiz</title>
+  <link rel="stylesheet" href="/posts/article.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="mark" href="/" aria-label="Alejandro Hernández Ruiz, home">ahr.</a>
+      <nav aria-label="Sections"><a href="/#papers">Papers</a><a href="/#posts">Research posts</a><a href="/#cv">CV</a></nav>
+    </header>
+    <main>
+      <article>
+        <h1>JEV as a vision-language action model</h1>
+        <p class="byline"><time datetime="2026-09-25T15:16:22.142Z">25 September 2026</time><a href="https://www.linkedin.com/posts/alejandroajhr_lets-make-jev-a-vlam-not-a-vlm-that-describes-activity-7509269574920413185-a1ZS">Original LinkedIn post</a></p>
+        <figure><a href="diagram.jpg"><img src="diagram.jpg" width="800" height="533" alt="Architecture diagram connecting a compact vision encoder to a Jev decision module, with examples of visual memory, observation, attention, and change detection."></a></figure>
+        <div class="post-body"><p><strong>Let’s make JEV a VLAM.</strong>
+Not a VLM that describes images.
+A <strong>Vision-Language Action Model that queries them directly.</strong>
+VLMs are becoming useful across medical imaging, robotics, inspection, geospatial analysis, documents, maps, and video. A general-purpose visual decision model could be even more useful if it avoids turning every task into text generation first.</p>
+
+<p><strong>START WITH A COMPACT VISION ENCODER</strong>
+Use a small, efficient ViT in the spirit of Moondream/SigLIP.
+Image → patch tokens → compact ViT → visual embeddings
+No image generator. No captioning stage. No autoregressive decoder.
+Project the image tokens into the Jev representation space, compute K_img and V_img, and cache them:
+Image → ViT → H_img → K_img, V_img
+Then Jev’s semantic queries become the Q side of cross-attention:
+Q(question, candidate) → CrossAttention(Q, K_img, V_img)
+So instead of:
+"Describe this X-ray."
+followed by:
+"Does that description imply a fracture?"
+we directly ask:
+"Is there a fracture?"
+and score that proposition against the visual evidence.
+The expensive image encoding happens once. After that, many hypotheses can interrogate the same cached visual state.
+That gives us four useful primitives:</p>
+
+<p><strong>1. VISUAL MEMORY</strong>
+The image is persistent context.
+Map, document, diagram, dashboard → encode once → query many times.
+Image → ViT → cached K/V ← Q1, Q2, Q3 ... Qn</p>
+
+<p><strong>2. VISUAL OBSERVATION</strong>
+The image itself is what we want to judge.
+X-ray → “Is there a fracture?”
+Factory image → “Is this weld defective?”
+Satellite image → “Is this area flooded?”
+The primitive becomes:
+(image, question, candidate) → compatibility score
+A <strong>dynamic visual classifier</strong>, with classes defined in natural language at inference time.</p>
+
+<p><strong>3. VISUAL ATTENTION</strong>
+Sometimes we also know <strong>where to look</strong>.
+Add a mask, ROI, heatmap, bounding box, geographic polygon, or detector output as an attention prior:
+Primary image → K/V
+Region prior → attention bias
+Semantic hypothesis → Q
+Conceptually:
+attention score = Q·K / sqrt(d) + spatial bias
+This lets Jev evaluate a hypothesis inside a region without re-encoding or cropping the image for every query.</p>
+
+<p><strong>4. VISUAL DELTA</strong>
+This is the card in the sleeve.
+Encode two related images:
+H_t-1 = ViT(image_t-1)
+H_t = ViT(image_t)
+Then explicitly represent change:
+Delta_H = H_t - H_t-1
+Now Jev can reason over:
+previous state + current state + change
+That opens the door to video, longitudinal medical imaging, industrial monitoring, satellite change detection, and UI regression testing.
+For video, I’d go one step further:
+full keyframe → latent delta → latent delta → latent delta → new keyframe
+Essentially semantic video compression.
+So the full model becomes:
+<strong>Efficient ViT → cached visual memory → parallel semantic queries → direct calibrated decisions</strong>
+No caption-first pipeline.
+No fixed visual label space.
+Just arbitrary natural-language hypotheses scored directly against visual evidence.
+<strong>A VLM talks about what it sees.</strong>
+<strong>A visual Jev-like model could decide against what it sees.</strong></p></div>
+      </article>
+    </main>
+    <footer><span>Alejandro Hernández Ruiz</span><a href="/#posts">All research posts</a></footer>
+  </div>
+</body>
+</html>
